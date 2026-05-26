@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portofolio Pribadi</title>
+    <!-- Menggunakan font Inter untuk kesan modern dan profesional -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        /* Variabel Warna Soft & Calm */
+        :root {
+            --bg-color: #F7F5F0; /* Soft beige */
+            --card-bg: #FFFFFF; /* Putih bersih */
+            --text-main: #333333; /* Abu tua elegan */
+            --text-muted: #666666; /* Abu lembut */
+            --accent-color: #A3B1C6; /* Biru pastel redup */
+            --btn-wa: #79A37D; /* Hijau pastel */
+            --btn-ig: #D49A89; /* Peach pastel */
+        }
+
+        /* Reset Dasar */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 40px 20px;
+            line-height: 1.6;
+        }
+
+        /* Container Utama */
+        .container {
+            max-width: 600px;
+            width: 100%;
+        }
+
+        /* Bagian Header (Sambutan & Foto) */
+        header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .profile-pic {
+            width: 140px;
+            height: 140px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 4px solid var(--card-bg);
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.06);
+            margin-bottom: 20px;
+            transition: transform 0.3s ease;
+        }
+
+        .profile-pic:hover {
+            transform: scale(1.05);
+        }
+
+        h1 {
+            font-size: 1.8rem;
+            font-weight: 600;
+            margin-bottom: 8px;
+            letter-spacing: -0.5px;
+        }
+
+        .subtitle {
+            color: var(--text-muted);
+            font-size: 1rem;
+            font-weight: 300;
+        }
+
+        /* Card Section Umum */
+        .card {
+            background-color: var(--card-bg);
+            border-radius: 20px;
+            padding: 30px;
+            margin-bottom: 24px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.03);
+            border: 1px solid rgba(0, 0, 0, 0.02);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.05);
+        }
+
+        .card h2 {
+            font-size: 1.2rem;
+            margin-bottom: 16px;
+            font-weight: 600;
+            color: var(--text-main);
+            border-bottom: 1px solid #EAEAEA;
+            padding-bottom: 10px;
+        }
+
+        /* Detail Profil */
+        .profile-info {
+            list-style: none;
+        }
+
+        .profile-info li {
+            margin-bottom: 12px;
+            font-size: 0.95rem;
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .profile-info li strong {
+            font-weight: 600;
+            color: var(--text-muted);
+        }
+
+        /* Section Keahlian / Skill */
+        .skills-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .skill-badge {
+            background-color: var(--bg-color);
+            color: var(--text-muted);
+            padding: 8px 16px;
+            border-radius: 50px;
+            font-size: 0.85rem;
+            font-weight: 400;
+            border: 1px solid #E5E5E5;
+        }
+
+        /* Tombol Kontak */
+        .contact-buttons {
+            display: flex;
+            gap: 15px;
+            margin-top: 10px;
+        }
+
+        .btn {
+            flex: 1;
+            text-decoration: none;
+            text-align: center;
+            padding: 12px 0;
+            border-radius: 12px;
+            font-weight: 600;
+            font-size: 0.95rem;
+            color: #FFFFFF;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+        }
+
+        .btn-wa {
+            background-color: var(--btn-wa);
+        }
+
+        .btn-ig {
+            background-color: var(--btn-ig);
+        }
+
+        .btn:hover {
+            opacity: 0.9;
+            transform: translateY(-2px);
+        }
+
+        /* Animasi Smooth */
+        .fade-in {
+            animation: fadeIn 1s ease forwards;
+            opacity: 0;
+        }
+
+        .slide-up {
+            animation: slideUp 0.8s ease forwards;
+            opacity: 0;
+            transform: translateY(20px);
+        }
+
+        /* Delay Animasi untuk efek berurutan */
+        .delay-1 { animation-delay: 0.2s; }
+        .delay-2 { animation-delay: 0.4s; }
+        .delay-3 { animation-delay: 0.6s; }
+
+        @keyframes fadeIn {
+            to { opacity: 1; }
+        }
+
+        @keyframes slideUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Responsif untuk layar kecil (HP) */
+        @media (max-width: 480px) {
+            .profile-info li {
+                flex-direction: column;
+                margin-bottom: 16px;
+            }
+            .contact-buttons {
+                flex-direction: column;
+            }
+            h1 {
+                font-size: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        
+        <!-- HEADER -->
+        <header class="fade-in">
+            <!-- Ganti URL ini dengan link foto Anda -->
+            <img src="Anakin,me.avif" alt="Foto Profil" class="profile-pic">
+            <h1>Halo, Selamat Datang.</h1>
+            <p class="subtitle">Saya adalah seorang CEO yang menyamar menjadi Zaki</p>
+        </header>
+
+        <!-- CARD PROFIL -->
+        <section class="card slide-up delay-1">
+            <h2>Informasi Pribadi</h2>
+            <ul class="profile-info">
+                <li><strong>Nama Lengkap</strong> <span>Ardian Ahmad Zaki</span></li>
+                <li><strong>Umur</strong> <span>17 Tahun</span></li>
+                <li><strong>Alamat</strong> <span>New York City</span></li>
+            </ul>
+        </section>
+
+        <!-- CARD SKILLS -->
+        <section class="card slide-up delay-2">
+            <h2>Keunggulan & Keahlian</h2>
+            <div class="skills-container">
+                <!-- Anda bisa mengubah, menambah, atau menghapus label di bawah ini -->
+                <span class="skill-badge">Analisis & Penelitian Sains</span>
+                <span class="skill-badge">Pemahaman Fisika Lanjut</span>
+                <span class="skill-badge">Penguasaan Bahasa Matematika</span>
+                <span class="skill-badge">kalkulus & Algoritma</span>
+                <span class="skill-badge">Baik hati dan tidak Sombong</span>
+            </div>
+        </section>
+
+        <!-- CARD KONTAK -->
+        <section class="card slide-up delay-3">
+            <h2>Hubungi Saya</h2>
+            <div class="contact-buttons">
+                <!-- Ganti nomor HP pada bagian href (gunakan format 628...) -->
+                <a href="https://wa.me/6287890003013" target="_blank" class="btn btn-wa">WhatsApp</a>
+                <!-- Ganti username IG pada bagian href -->
+                <a href="https://instagram.com/zak1_zyn" target="_blank" class="btn btn-ig">Instagram</a>
+            </div>
+        </section>
+
+    </div>
+
+</body>
+</html>
